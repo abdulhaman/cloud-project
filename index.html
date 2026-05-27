@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شفرة مورس - الموسوعة الحرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --burgundy: #6e1423;
+    --gray: #8a8a8a;
+    --white: #f9f8f5;
+    --navy: #1a2340;
+    --gold: #c9a84c;
+    --dark-bg: #111318;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ===== WIKI PAGE ===== */
+  #wiki-page {
+    font-family: 'Cairo', sans-serif;
+    background: #f8f9fa;
+    color: #202122;
+    min-height: 100vh;
+  }
+
+  .wiki-header {
+    background: white;
+    border-bottom: 1px solid #a7d7f9;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+  }
+
+  .wiki-logo {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: #202122;
+  }
+
+  .wiki-logo span { color: #3366cc; }
+
+  .wiki-nav {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .wiki-nav a { color: #3366cc; text-decoration: none; }
+  .wiki-nav a:hover { text-decoration: underline; }
+
+  .wiki-body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    gap: 24px;
+  }
+
+  .wiki-content { flex: 1; }
+
+  .wiki-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+  }
+
+  .wiki-title {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    font-weight: 700;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+  }
+
+  .wiki-toc {
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: inline-block;
+    min-width: 200px;
+  }
+
+  .wiki-toc-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .wiki-toc ol { padding-right: 20px; }
+  .wiki-toc li { margin: 4px 0; }
+  .wiki-toc a { color: #3366cc; font-size: 13px; text-decoration: none; }
+  .wiki-toc a:hover { text-decoration: underline; }
+
+  .wiki-p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 14px;
+    color: #202122;
+  }
+
+  .wiki-h2 {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 4px;
+    margin: 24px 0 12px;
+  }
+
+  .wiki-h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+  }
+
+  .wiki-infobox {
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 12px;
+    font-size: 13px;
+    width: 240px;
+    float: left;
+    margin: 0 0 16px 16px;
+  }
+
+  .wiki-infobox-title {
+    background: #cee0f2;
+    text-align: center;
+    font-weight: 700;
+    padding: 6px;
+    margin: -12px -12px 10px;
+    font-size: 14px;
+  }
+
+  .wiki-infobox img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    margin-bottom: 8px;
+  }
+
+  .wiki-infobox table { width: 100%; border-collapse: collapse; }
+  .wiki-infobox td { padding: 3px 4px; vertical-align: top; }
+  .wiki-infobox td:first-child { font-weight: 600; color: #555; width: 45%; }
+
+  .wiki-img-wrap {
+    float: right;
+    margin: 0 0 12px 16px;
+    border: 1px solid #a2a9b1;
+    background: white;
+    padding: 4px;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    max-width: 260px;
+  }
+
+  .wiki-img-wrap img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .wiki-morse-table {
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+    width: 100%;
+  }
+
+  .wiki-morse-table th {
+    background: #eaecf0;
+    border: 1px solid #a2a9b1;
+    padding: 6px 10px;
+    text-align: center;
+  }
+
+  .wiki-morse-table td {
+    border: 1px solid #a2a9b1;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  .morse-code-font {
+    font-family: monospace;
+    font-size: 15px;
+    color: #202122;
+    letter-spacing: 2px;
+  }
+
+  .wiki-ref {
+    font-size: 12px;
+    vertical-align: super;
+    color: #3366cc;
+  }
+
+  .wiki-more-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 8px 22px;
+    background: #3366cc;
+    color: white;
+    border-radius: 2px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .wiki-more-btn:hover { background: #2a55bb; }
+
+  .wiki-categories {
+    border-top: 1px solid #a2a9b1;
+    margin-top: 32px;
+    padding-top: 12px;
+    font-size: 13px;
+  }
+
+  .wiki-categories strong { margin-left: 8px; }
+  .wiki-categories a { color: #3366cc; text-decoration: none; margin: 0 4px; }
+
+  /* ===== SECRET PAGE ===== */
+  #secret-page {
+    display: none;
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark-bg);
+    color: var(--white);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* noise texture overlay */
+  #secret-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .secret-inner { position: relative; z-index: 1; }
+
+  /* hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-bg-lines span {
+    position: absolute;
+    width: 1px;
+    background: rgba(110,20,35,0.15);
+    top: 0;
+    bottom: 0;
+    animation: lineFade 4s ease-in-out infinite;
+  }
+
+  @keyframes lineFade {
+    0%,100% { opacity: 0.1; }
+    50% { opacity: 0.4; }
+  }
+
+  .morse-intro {
+    font-size: 13px;
+    letter-spacing: 8px;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Amiri', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-name em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(249,248,245,0.5);
+    letter-spacing: 3px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* counter section */
+  .counter-section {
+    padding: 80px 24px;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(110,20,35,0.3);
+    border-bottom: 1px solid rgba(110,20,35,0.3);
+  }
+
+  .counter-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .counter-label {
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 20px;
+  }
+
+  .counter-display {
+    font-family: 'Amiri', serif;
+    font-size: clamp(56px, 12vw, 120px);
+    color: var(--white);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .counter-display span {
+    color: var(--gold);
+  }
+
+  .counter-sub {
+    font-size: 14px;
+    color: rgba(249,248,245,0.4);
+    letter-spacing: 2px;
+  }
+
+  .progress-track {
+    width: 100%;
+    max-width: 400px;
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    margin: 32px auto 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--burgundy), var(--gold));
+    transition: width 1s ease;
+  }
+
+  /* messages */
+  .messages-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 40px;
+    display: block;
+    text-align: center;
+  }
+
+  .msg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(110,20,35,0.2);
+    margin-bottom: 1px;
+  }
+
+  .msg-card {
+    background: var(--dark-bg);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .msg-card:hover { background: rgba(255,255,255,0.02); }
+
+  .msg-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    font-family: 'Amiri', serif;
+    font-size: 48px;
+    color: rgba(110,20,35,0.15);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .msg-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(110,20,35,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .msg-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .msg-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(249,248,245,0.7);
+  }
+
+  /* projects */
+  .projects-section {
+    padding: 0 24px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(110,20,35,0.2);
+  }
+
+  .proj-card {
+    background: var(--dark-bg);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .proj-card:hover { background: rgba(110,20,35,0.08); }
+
+  .proj-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(60%) contrast(1.1);
+    transition: filter 0.4s;
+  }
+
+  .proj-card:hover .proj-img { filter: grayscale(20%) contrast(1.1); }
+
+  .proj-info {
+    padding: 20px 20px 24px;
+  }
+
+  .proj-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 8px;
+  }
+
+  .proj-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .proj-desc {
+    font-size: 13px;
+    color: rgba(249,248,245,0.45);
+    line-height: 1.6;
+  }
+
+  /* graduation */
+  .grad-section {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid rgba(110,20,35,0.3);
+    position: relative;
+  }
+
+  .grad-img-frame {
+    width: 280px;
+    height: 360px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+
+  .grad-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(110,20,35,0.4);
+  }
+
+  .grad-img-frame::after {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border: 1px solid rgba(110,20,35,0.15);
+  }
+
+  .grad-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%) contrast(1.1);
+  }
+
+  .grad-quote {
+    font-family: 'Amiri', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    color: var(--white);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+
+  .grad-quote em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  /* footer */
+  .secret-footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(249,248,245,0.2);
+  }
+
+  /* back button */
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: none;
+    border: 1px solid rgba(249,248,245,0.15);
+    color: rgba(249,248,245,0.4);
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .back-btn:hover {
+    border-color: rgba(249,248,245,0.4);
+    color: var(--white);
+  }
+
+  /* morse decode animation */
+  .morse-decode {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(110,20,35,0.7);
+    margin-bottom: 8px;
+    font-family: monospace;
+    min-height: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .wiki-body { flex-direction: column; }
+    .wiki-sidebar { width: 100%; }
+    .wiki-infobox { float: none; width: 100%; margin: 0 0 16px; }
+    .wiki-img-wrap { float: none; width: 100%; margin: 0 0 16px; max-width: 100%; }
+    .msg-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== WIKI PAGE ===== -->
+<div id="wiki-page">
+  <header class="wiki-header">
+    <div class="wiki-logo">الموسوعة الحرة <span>ويكيبيديا</span></div>
+    <nav class="wiki-nav">
+      <a href="#">المقالة</a>
+      <a href="#">نقاش</a>
+      <a href="#">تحرير</a>
+      <a href="#">تاريخ</a>
+    </nav>
+  </header>
+
+  <div class="wiki-body">
+    <main class="wiki-content">
+      <h1 class="wiki-title">شفرة مورس</h1>
+
+      <div class="wiki-infobox">
+        <div class="wiki-infobox-title">شفرة مورس</div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/International_Morse_Code.svg/200px-International_Morse_Code.svg.png" alt="جدول شفرة مورس" onerror="this.style.background='#ddd';this.style.height='120px'">
+        <table>
+          <tr><td>المخترع</td><td>صموئيل مورس، ألفريد فيل</td></tr>
+          <tr><td>تاريخ الاختراع</td><td>1836م</td></tr>
+          <tr><td>النوع</td><td>شفرة نقطية ومسطرة</td></tr>
+          <tr><td>الاستخدام</td><td>الاتصالات اللاسلكية</td></tr>
+        </table>
+      </div>
+
+      <p class="wiki-p">
+        <b>شفرة مورس</b> هي نظام ترميز يُستخدم لتمثيل الحروف الأبجدية والأرقام وعلامات الترقيم باستخدام تسلسل من الإشارات القصيرة والطويلة، والمعروفة بالنقاط والشُرَط. ابتكرها المخترع الأمريكي <b>صموئيل فينلي بريز مورس</b> بالتعاون مع المهندس الكهربائي <b>ألفريد فيل</b> في ثلاثينيات القرن التاسع عشر.<sup class="wiki-ref">[1]</sup>
+      </p>
+
+      <p class="wiki-p">
+        أُستُخدمت هذه الشفرة على نطاق واسع في الاتصالات عبر التلغراف السلكي واللاسلكي، وكانت لغة التواصل الرئيسية للبحرية والطيران قبل ظهور تقنيات الاتصال الحديثة. لا تزال شفرة مورس تُستخدم في بعض المجالات التخصصية حتى اليوم، لا سيما في اتصالات هواة الراديو والمواقف الطارئة.
+      </p>
+
+      <div class="wiki-toc">
+        <div class="wiki-toc-title">محتويات</div>
+        <ol>
+          <li><a href="#">التاريخ</a></li>
+          <li><a href="#">مبدأ العمل</a></li>
+          <li><a href="#">شفرة مورس الدولية</a></li>
+          <li><a href="#">الاستخدامات</a></li>
+          <li><a href="#">في الثقافة الشعبية</a></li>
+          <li><a href="#">مراجع</a></li>
+        </ol>
+      </div>
+
+      <h2 class="wiki-h2">التاريخ</h2>
+
+      <div class="wiki-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/SamuelMorse.jpg/200px-SamuelMorse.jpg" alt="صموئيل مورس" onerror="this.style.background='#eee';this.style.height='180px'">
+        صموئيل مورس (1791–1872)
+      </div>
+
+      <p class="wiki-p">
+        في عام <b>1836م</b>، أجرى صموئيل مورس أول تجربة ناجحة لنقل الإشارات عبر سلك كهربائي، وكانت الرسالة الأولى التي أُرسلت عبر شبكة التلغراف الأمريكية في عام 1844م تقول: "ما الذي صنع الله؟".<sup class="wiki-ref">[2]</sup>
+      </p>
+
+      <p class="wiki-p">
+        في البداية كانت الشفرة تُستخدم لتمثيل الأرقام فقط، ثم يرجع المشغّل إلى كتاب مرجعي لاستبدال هذه الأرقام بالكلمات. غير أن ألفريد فيل طوّر النظام ليشمل الأحرف والرموز الخاصة، مما سهّل عملية الإرسال المباشر للنصوص.
+      </p>
+
+      <h2 class="wiki-h2">مبدأ العمل</h2>
+
+      <p class="wiki-p">
+        تعتمد شفرة مورس على مبدأ بسيط: يُرمز لكل حرف بتسلسل فريد من <b>النقاط</b> (إشارات قصيرة) و<b>الشُرَط</b> (إشارات طويلة). مدة الشرطة تساوي ثلاثة أمثال مدة النقطة. الفجوة بين الإشارات داخل الحرف الواحد تساوي مدة نقطة واحدة، بينما الفجوة بين الحروف تساوي ثلاث نقاط، والفجوة بين الكلمات سبع نقاط.
+      </p>
+
+      <h2 class="wiki-h2">شفرة مورس الدولية</h2>
+
+      <p class="wiki-p">
+        في عام 1865م، اعتُمدت النسخة الدولية المحدّثة من الشفرة في مؤتمر باريس للبرق الدولي، وأصبحت المعيار العالمي المستخدم حتى اليوم. الجدول التالي يُوضح رموز بعض الحروف:
+      </p>
+
+      <table class="wiki-morse-table">
+        <thead>
+          <tr>
+            <th>الحرف</th><th>الرمز</th>
+            <th>الحرف</th><th>الرمز</th>
+            <th>الحرف</th><th>الرمز</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td><td class="morse-code-font">·−</td>
+            <td>B</td><td class="morse-code-font">−···</td>
+            <td>C</td><td class="morse-code-font">−·−·</td>
+          </tr>
+          <tr>
+            <td>D</td><td class="morse-code-font">−··</td>
+            <td>E</td><td class="morse-code-font">·</td>
+            <td>F</td><td class="morse-code-font">··−·</td>
+          </tr>
+          <tr>
+            <td>S</td><td class="morse-code-font">···</td>
+            <td>O</td><td class="morse-code-font">−−−</td>
+            <td>S O S</td><td class="morse-code-font">···−−−···</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="wiki-h2">الاستخدامات الحديثة</h2>
+
+      <p class="wiki-p">
+        رغم تراجع الاستخدام التجاري لشفرة مورس بعد ظهور الاتصالات الرقمية، إلا أنها لا تزال حاضرة في عدة مجالات: هواة الراديو يستخدمونها كجزء أصيل من هويتهم، وتُدرَّس في الأكاديميات العسكرية لاعتبارات الطوارئ، كما وجدت طريقها إلى الثقافة الشعبية والألعاب والأفلام.
+      </p>
+
+      <p class="wiki-p">
+        كذلك أسهمت شفرة مورس في إلهام تصميم أنظمة الترميز الرقمي الحديثة، إذ تُعدّ من الأنظمة الأولى التي جسّدت مفهوم نقل المعلومات عبر إشارات متقطعة، وهو المبدأ الذي تقوم عليه الحوسبة الرقمية اليوم.
+      </p>
+
+      <button class="wiki-more-btn" onclick="showSecret()">← اقرأ المزيد</button>
+
+      <div class="wiki-categories">
+        <strong>تصنيفات:</strong>
+        <a href="#">أنظمة الترميز</a> ·
+        <a href="#">اتصالات</a> ·
+        <a href="#">تاريخ التكنولوجيا</a> ·
+        <a href="#">صموئيل مورس</a>
+      </div>
+    </main>
+
+    <aside class="wiki-sidebar">
+      <div style="font-size:13px; color:#555; margin-bottom:12px;">أدوات</div>
+      <ul style="list-style:none; font-size:13px; line-height:2;">
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">ما يصل هنا</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">تغييرات ذات صلة</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">رفع ملف</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">صفحات خاصة</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">رابط دائم</a></li>
+      </ul>
+      <div style="margin-top:24px; font-size:13px; color:#555; margin-bottom:12px;">بلغات أخرى</div>
+      <ul style="list-style:none; font-size:13px; line-height:2;">
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">English</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">Français</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">Español</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">Deutsch</a></li>
+        <li><a href="#" style="color:#3366cc; text-decoration:none;">日本語</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== SECRET PAGE ===== -->
+<div id="secret-page">
+  <button class="back-btn" onclick="showWiki()">← رجوع</button>
+
+  <div class="secret-inner">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg-lines" id="bgLines"></div>
+
+      <div class="morse-decode" id="morseAnim"></div>
+      <div class="morse-intro">رسالة سرية مشفّرة · لعيونك فقط</div>
+
+      <h1 class="hero-name">
+        مبروك<br>يا <em id="heroName">الغالية</em>
+      </h1>
+
+      <p class="hero-sub">تخرجت · أنجزت · تألقت</p>
+    </section>
+
+    <!-- COUNTER -->
+    <section class="counter-section">
+      <div class="counter-inner">
+        <p class="counter-label">عداد الأيام منذ الميلاد</p>
+        <div class="counter-display" id="dayCounter">
+          <span id="daysNum">0</span>
+        </div>
+        <p class="counter-sub">يوماً من العطاء والتميز</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <p style="font-size:12px; color:rgba(249,248,245,0.3); margin-top:12px; letter-spacing:2px;" id="ageLabel"></p>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="messages-section">
+      <span class="section-tag">كلمات من القلب</span>
+      <div class="msg-grid">
+        <div class="msg-card" data-num="١">
+          <div class="msg-icon">✦</div>
+          <div class="msg-title">التخرج</div>
+          <div class="msg-body">كل خطوة قطعتيها في هذا المشوار كانت تبني نسخة أعظم منك. اليوم تقفين على قمة ما زرعتِه بدأب وإصرار.</div>
+        </div>
+        <div class="msg-card" data-num="٢">
+          <div class="msg-icon">◈</div>
+          <div class="msg-title">الإنجاز</div>
+          <div class="msg-body">ليست الشهادة قطعة ورق، بل هي شاهد على سنوات من التعب والسهر والإصرار. كل حرف فيها يحمل قصة انتصار.</div>
+        </div>
+        <div class="msg-card" data-num="٣">
+          <div class="msg-icon">◇</div>
+          <div class="msg-title">الطموح</div>
+          <div class="msg-body">هذه ليست النهاية، بل البداية الحقيقية. أمامك أفق لا حدود له، وأنت أكثر استعداداً من أي وقت مضى لاحتلال مكانك فيه.</div>
+        </div>
+        <div class="msg-card" data-num="٤">
+          <div class="msg-icon">✧</div>
+          <div class="msg-title">الفخر</div>
+          <div class="msg-body">يُقال إن النجاح لا يأتي بالصدفة. أنتِ دليل حي على أن الإرادة تصنع المستحيل. كلنا فخورون بك.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section">
+      <span class="section-tag">لمحات من مسيرتك</span>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <img class="proj-img"
+            src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600&q=80"
+            alt="مشروع"
+            onerror="this.style.background='#1a2340';this.style.height='200px'">
+          <div class="proj-info">
+            <div class="proj-tag">مشروع التخرج</div>
+            <div class="proj-name">البحث الأكاديمي</div>
+            <div class="proj-desc">شهور من العمل المتواصل تجلّت في بحث يُعبّر عن عمق تفكيرك</div>
+          </div>
+        </div>
+        <div class="proj-card">
+          <img class="proj-img"
+            src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&q=80"
+            alt="إنجاز"
+            onerror="this.style.background='#2a1a20';this.style.height='200px'">
+          <div class="proj-info">
+            <div class="proj-tag">الإنجازات الدراسية</div>
+            <div class="proj-name">التفوق المستمر</div>
+            <div class="proj-desc">سجل حافل يحكي قصة طالبة لم تتوقف يوماً عن التطور</div>
+          </div>
+        </div>
+        <div class="proj-card">
+          <img class="proj-img"
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80"
+            alt="تخرج"
+            onerror="this.style.background='#1a201a';this.style.height='200px'">
+          <div class="proj-info">
+            <div class="proj-tag">يوم التخرج</div>
+            <div class="proj-name">لحظة الحصاد</div>
+            <div class="proj-desc">اليوم الذي تجمّعت فيه كل تلك السنوات في لحظة واحدة لا تُنسى</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADUATION PHOTO -->
+    <section class="grad-section">
+      <span class="section-tag">الذكرى الخالدة</span>
+
+      <div class="grad-img-frame">
+        <img class="grad-img"
+          src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=600&q=80"
+          alt="صورة التخرج"
+          onerror="this.style.background='#1a2340'">
+      </div>
+
+      <h2 class="grad-quote">
+        "أرقى اللحظات تلك التي تدرك فيها<br>
+        أن <em>التعب كان يستحق</em>"
+      </h2>
+
+      <p style="font-size:14px; color:rgba(249,248,245,0.35); letter-spacing:3px; margin-top:8px;">مبروك التخرج</p>
+    </section>
+
+    <footer class="secret-footer">
+      · · · − − − · · · &nbsp;|&nbsp; هذه الصفحة صُنعت بمحبة &nbsp;|&nbsp; · · · − − − · · ·
+    </footer>
+  </div>
+</div>
+
+<script>
+  // === SHOW/HIDE PAGES ===
+  function showSecret() {
+    document.getElementById('wiki-page').style.display = 'none';
+    const sp = document.getElementById('secret-page');
+    sp.style.display = 'block';
+    initSecret();
+  }
+
+  function showWiki() {
+    document.getElementById('secret-page').style.display = 'none';
+    document.getElementById('wiki-page').style.display = 'block';
+  }
+
+  // === SECRET PAGE INIT ===
+  let secretInited = false;
+
+  function initSecret() {
+    if (secretInited) return;
+    secretInited = true;
+
+    // bg lines
+    const container = document.getElementById('bgLines');
+    for (let i = 0; i < 8; i++) {
+      const span = document.createElement('span');
+      span.style.left = (10 + i * 12) + '%';
+      span.style.animationDelay = (i * 0.5) + 's';
+      container.appendChild(span);
+    }
+
+    // morse animation
+    animateMorse();
+
+    // counter — birth date: assuming 2006 (around 18 years ago since page says "from 2000+6")
+    // We'll count from Jan 1, 2006 as default — parent can change
+    const birthDate = new Date('2006-01-01');
+    const now = new Date();
+    const days = Math.floor((now - birthDate) / (1000 * 60 * 60 * 24));
+    const years = (now - birthDate) / (1000 * 60 * 60 * 24 * 365.25);
+
+    animateCounter(days);
+
+    document.getElementById('ageLabel').textContent =
+      Math.floor(years) + ' سنة · ' + Math.floor((years % 1) * 12) + ' شهر';
+
+    // progress bar (days as % of expected 80-year life)
+    const pct = Math.min((days / (80 * 365)) * 100, 100);
+    setTimeout(() => {
+      document.getElementById('progressFill').style.width = pct + '%';
+    }, 400);
+  }
+
+  function animateCounter(target) {
+    const el = document.getElementById('daysNum');
+    const start = Date.now();
+    const duration = 2000;
+    const startVal = Math.max(0, target - 800);
+
+    function step() {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(startVal + (target - startVal) * ease).toLocaleString('ar');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function animateMorse() {
+    const el = document.getElementById('morseAnim');
+    const msg = '-- -... .-. --- -.-';
+    let i = 0;
+    let showing = '';
+    const interval = setInterval(() => {
+      if (i < msg.length) {
+        showing += msg[i++];
+        el.textContent = showing;
+      } else {
+        clearInterval(interval);
+        setTimeout(() => { el.textContent = ''; animateMorse(); }, 2000);
+      }
+    }, 80);
+  }
+</script>
+</body>
+</html>
